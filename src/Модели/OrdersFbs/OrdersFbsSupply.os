@@ -19,10 +19,10 @@
 &Тип("Булево")
 Перем isB2b Экспорт;
 
-// isPickupPointDispatchAllowed - Булево - Можно ли отгрузить заказ на ПВЗ: - `false` — нет - `true` — да
-&Сериализуемое("isPickupPointDispatchAllowed")
+// isPickupPointShipmentAllowed - Булево - Можно ли отгрузить заказ на ПВЗ: - `false` — нет - `true` — да
+&Сериализуемое("isPickupPointShipmentAllowed")
 &Тип("Булево")
-Перем isPickupPointDispatchAllowed Экспорт;
+Перем isPickupPointShipmentAllowed Экспорт;
 
 // done - Булево - Флаг закрытия поставки: - `true` — закрыта - `false` — открыта
 &Сериализуемое("done")

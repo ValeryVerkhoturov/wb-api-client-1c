@@ -167,10 +167,10 @@
 &Тип("Булево")
 Перем isZeroOrder Экспорт;
 
-// isPickupPointDispatchAllowed - Булево - Можно ли отгрузить заказ на ПВЗ: - `false` — нет - `true` — да
-&Сериализуемое("isPickupPointDispatchAllowed")
+// isPickupPointShipmentAllowed - Булево - Можно ли отгрузить заказ на ПВЗ: - `false` — нет - `true` — да
+&Сериализуемое("isPickupPointShipmentAllowed")
 &Тип("Булево")
-Перем isPickupPointDispatchAllowed Экспорт;
+Перем isPickupPointShipmentAllowed Экспорт;
 
 // options - OrdersFbsOrderOptions
 &Сериализуемое("options")
