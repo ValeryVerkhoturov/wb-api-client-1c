@@ -102,6 +102,8 @@
 //
 // Метод удаляет [поставку](https://dev.wildberries.ru/openapi/orders-fbs#tag/fbsSupplies/operation/getV3SuppliesSupplyId), если она активна и за ней не закреплено ни одно [сборочное задание](https://dev.wildberries.ru/openapi/orders-fbs#tag/fbsAssemblyOrders/operation/getV3Orders).
 //
+// Добавленная к поставке [ЭТрН](https://dev.wildberries.ru/openapi/orders-fbs#tag/fbsSupplies/operation/patchV3FbsSuppliesWaybill) удаляется вместе с поставкой
+//
 // [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца для методов **сборочных заданий, поставок, пропусков и настроек автовозврата FBS**:
 // | Период | Лимит | Интервал | Всплеск |
 // | --- | --- | --- | --- |
@@ -790,7 +792,11 @@
 //
 // Метод устанавливает способ доставки, дату и пункт отгрузки у поставок.
 //
-// Параметры отгрузки нужно указать до передачи поставки в доставку. Вы можете обновлять параметры отгрузки до сканирования поставки и её коробов в пункте отгрузки. Когда поставка будет отсканирована, метод начнёт возвращать ошибку `409`.
+// Для доставки транспортной компанией `\"shippingType\":\"transportCompany\"` укажите ID ЭТрН — электронной транспортной накладной — с помощью метода установки [ID ЭТрН поставки](https://dev.wildberries.ru/openapi/orders-fbs#tag/fbsSupplies/operation/patchV3FbsSuppliesWaybill).
+//
+// Добавленная к поставке ЭТрН сбрасывается, если поменять способ доставки `\"shippingType\":\"transportCompany\"` на `selfShipping`. Если вы хотите изменить способ доставки обратно на `transportCompany`, [добавьте ЭТрН](https://dev.wildberries.ru/openapi/orders-fbs#tag/fbsSupplies/operation/patchV3FbsSuppliesWaybill) заново.
+//
+// Параметры отгрузки нужно указать до передачи поставки в доставку. Вы можете обновлять параметры отгрузки до сканирования поставки или её грузомест в пункте отгрузки. Когда поставка будет отсканирована, метод начнёт возвращать ошибку `409`. ЭТрН обрабатывается [отдельно](https://dev.wildberries.ru/openapi/orders-fbs#tag/fbsSupplies/operation/postV3FbsSuppliesWaybillStatus).
 //
 // В запросе можно указать максимум 100 поставок. Результат обработки возвращается для каждой поставки отдельно.
 //
@@ -858,6 +864,51 @@
 	Возврат Транспорт.ВыполнитьЗапрос(
 		"PATCH",
 		СтрШаблон("/api/marketplace/v3/fbs/supplies/%1/orders/transfer", Транспорт.ЭкранироватьСегмент(supplyId)),
+		ПараметрыЗапроса,
+		Заголовки,
+		Тело,
+		"https://marketplace-api.wildberries.ru");
+
+КонецФункции
+
+// Установить ID ЭТрН поставок
+//
+// Метод устанавливает ID ЭТрН — электронной транспортной накладной. Чтобы использовать метод, укажите [место отгрузки поставки](https://dev.wildberries.ru/openapi/orders-fbs#tag/fbsSupplies/operation/patchV3FbsSuppliesShippingMethod) со способом доставки `\"shippingType\":\"transportCompany\"`.
+//
+// ID ЭТрН нужно указать до сканирования поставки или её грузомест в пункте отгрузки. Когда поставка будет отсканирована, метод начнёт возвращать ошибку `409`.
+//
+// Вы можете изменить ЭТрН:
+// - при ошибке обработки или подписания
+// - до подписания, [статус](https://dev.wildberries.ru/openapi/orders-fbs#tag/fbsSupplies/operation/postV3FbsSuppliesWaybillStatus) `processing`
+// - до сканирования поставки или её грузомест в пункте отгрузки
+//
+// Проверяйте [статус обработки ЭТрН](https://dev.wildberries.ru/openapi/orders-fbs#tag/fbsSupplies/operation/postV3FbsSuppliesWaybillStatus) после установки
+//
+// В запросе можно указать максимум 100 поставок. Результат обработки возвращается для каждой поставки отдельно.
+//
+// Доступно только для продавцов из РФ.
+//
+// [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца для методов **сборочных заданий, поставок, пропусков и настроек автовозврата FBS**:
+// | Период | Лимит | Интервал | Всплеск |
+// | --- | --- | --- | --- |
+// | 1 мин | 300 запросов | 200 мс | 20 запросов |
+// Один запрос с кодами ответов `4XX` учитывается как 10 запросов
+//
+// Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/orders-fbs/patch-api-marketplace-v3-fbs-supplies-waybill
+//
+// Параметры:
+//   Тело - OrdersFbsPatchV3FbsSuppliesWaybillRequest
+//
+// Возвращаемое значение:
+//   ОтветAPI
+//
+Функция PatchV3FbsSuppliesWaybill(Знач Тело) Экспорт
+
+	ПараметрыЗапроса = Новый Соответствие;
+	Заголовки = Новый Соответствие;
+	Возврат Транспорт.ВыполнитьЗапрос(
+		"PATCH",
+		"/api/marketplace/v3/fbs/supplies/waybill",
 		ПараметрыЗапроса,
 		Заголовки,
 		Тело,
@@ -1025,6 +1076,46 @@
 	Возврат Транспорт.ВыполнитьЗапрос(
 		"POST",
 		"/api/marketplace/v3/fbs/settings/autoreturns/items",
+		ПараметрыЗапроса,
+		Заголовки,
+		Тело,
+		"https://marketplace-api.wildberries.ru");
+
+КонецФункции
+
+// Получить статусы обработки ЭТрН поставок
+//
+// Метод возвращает статусы обработки ЭТрН — электронной транспортной накладной. Чтобы использовать метод, установите [ID ЭТрН поставки](https://dev.wildberries.ru/openapi/orders-fbs#tag/fbsSupplies/operation/patchV3FbsSuppliesWaybill).
+//
+// В запросе можно указать максимум 100 поставок. Результат обработки возвращается для каждой поставки отдельно.
+//
+// Доступно только для продавцов из РФ.
+//
+// [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца для методов **сборочных заданий, поставок, пропусков и настроек автовозврата FBS**:
+// | Период | Лимит | Интервал | Всплеск |
+// | --- | --- | --- | --- |
+// | 1 мин | 300 запросов | 200 мс | 20 запросов |
+// Один запрос с кодами ответов `4XX` учитывается как 10 запросов.
+//
+// ---
+//
+// В [песочнице](https://dev.wildberries.ru/sandbox) — максимум 1 запрос в секунду суммарно для всех методов **Маркетплейса**.
+//
+// Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/orders-fbs/post-api-marketplace-v3-fbs-supplies-waybill-status
+//
+// Параметры:
+//   Тело - OrdersFbsGetSuppliesWaybillStatusRequest
+//
+// Возвращаемое значение:
+//   ОтветAPI
+//
+Функция PostV3FbsSuppliesWaybillStatus(Знач Тело) Экспорт
+
+	ПараметрыЗапроса = Новый Соответствие;
+	Заголовки = Новый Соответствие;
+	Возврат Транспорт.ВыполнитьЗапрос(
+		"POST",
+		"/api/marketplace/v3/fbs/supplies/waybill/status",
 		ПараметрыЗапроса,
 		Заголовки,
 		Тело,
