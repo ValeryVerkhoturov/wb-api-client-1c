@@ -138,6 +138,11 @@
 &Тип("Строка")
 Перем trackNumber Экспорт;
 
+// isPickupPointShipmentAllowed - Булево - Не используется
+&Сериализуемое("isPickupPointShipmentAllowed")
+&Тип("Булево")
+Перем isPickupPointShipmentAllowed Экспорт;
+
 // options - OrdersFbsOrderOptions
 &Сериализуемое("options")
 &Тип("OrdersFbsOrderOptions")

@@ -4,7 +4,7 @@
 //
 
 Описание.Имя("wb-api-client")
-	.Версия("6.3.0")
+	.Версия("7.0.0")
 	.Автор("Valery Verkhoturov")
 	.АдресАвтора("valery.verkhoturov1505@gmail.com")
 	.Описание("Клиент Wildberries API для OneScript: 13 категорий WB API в одном пакете")
@@ -750,6 +750,7 @@
 	.ОпределяетКласс("OrdersFbsGetV3SuppliesOrdersReshipmentResponse200OrdersInner", "src/Модели/OrdersFbs/OrdersFbsGetV3SuppliesOrdersReshipmentResponse200OrdersInner.os")
 	.ОпределяетКласс("OrdersFbsGetV3SuppliesResponse200", "src/Модели/OrdersFbs/OrdersFbsGetV3SuppliesResponse200.os")
 	.ОпределяетКласс("OrdersFbsGetV3SuppliesSupplyIdBarcodeResponse200", "src/Модели/OrdersFbs/OrdersFbsGetV3SuppliesSupplyIdBarcodeResponse200.os")
+	.ОпределяетКласс("OrdersFbsGetV3SuppliesSupplyIdResponse200", "src/Модели/OrdersFbs/OrdersFbsGetV3SuppliesSupplyIdResponse200.os")
 	.ОпределяетКласс("OrdersFbsGetV3SuppliesSupplyIdTrbxResponse200", "src/Модели/OrdersFbs/OrdersFbsGetV3SuppliesSupplyIdTrbxResponse200.os")
 	.ОпределяетКласс("OrdersFbsHttp409SupplyDeliverError", "src/Модели/OrdersFbs/OrdersFbsHttp409SupplyDeliverError.os")
 	.ОпределяетКласс("OrdersFbsHttp409SupplyDeliverErrorData", "src/Модели/OrdersFbs/OrdersFbsHttp409SupplyDeliverErrorData.os")
