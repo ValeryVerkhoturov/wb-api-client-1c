@@ -14,17 +14,10 @@
 &Тип("Число")
 Перем code Экспорт;
 
-// detail - Строка - - `NotFound` — сборочное задание не найдено - `StatusMismatch` — операция невозможна для этого статуса сборочного задания - `ImeiIsNotFilled` — не заполнен IMEI…
+// detail - Строка - - `NotFound` — сборочное задание не найдено - `StatusMismatch` — операция невозможна для этого [статуса](./orders-dbw#tag/dbwAssemblyOrders/operation/postV3DbwO…
 &Сериализуемое("detail")
 &Тип("Строка")
 Перем detail Экспорт;
-
-// metaDetails - Массив - Детали ошибки валидации идентификаторов маркировки
-&Сериализуемое("metaDetails")
-&Тип("Массив")
-&ДляКаждого
-&Тип("OrdersDbwApiBatchErrorResponseMetaDetailsInner")
-Перем metaDetails Экспорт;
 
 // Возвращает JSON-представление модели.
 //

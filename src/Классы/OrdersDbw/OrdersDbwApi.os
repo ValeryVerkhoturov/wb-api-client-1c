@@ -98,7 +98,7 @@
 
 // Отменить сборочное задание
 //
-// Метод отменяет [сборочное задание](https://dev.wildberries.ru/openapi/orders-dbw#tag/dbwAssemblyOrders) и переводит в [статус](https://dev.wildberries.ru/openapi/orders-dbw#tag/dbwAssemblyOrders/operation/postV3DbwOrdersStatus) `cancel` — отменено продавцом.
+// Метод будет отключен [8 февраля](https://dev.wildberries.ru/release-notes?id=623).
 //
 // [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца для методов DBW:
 //
@@ -138,7 +138,7 @@
 
 // Перевести на сборку
 //
-// Метод переводит [сборочное задание](https://dev.wildberries.ru/openapi/orders-dbw#tag/dbwAssemblyOrders) в [статус](https://dev.wildberries.ru/openapi/orders-dbw#tag/dbwAssemblyOrders/operation/postV3DbwOrdersStatus) `confirm` — на сборке.
+// Метод будет отключен [8 февраля](https://dev.wildberries.ru/release-notes?id=623).
 //
 // [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца для следующих методов DBW:
 //
@@ -423,11 +423,11 @@
 // | Статус | Описание | Как перевести сборочное задание в данный статус |
 // | ------- | --------- | --------------------------------------|
 // | `new` | \\*\\*Новое сборочное задание\\*\\* | |
-// | `confirm` | \\*\\*На сборке\\*\\* | [Перевести сборочное задание на сборку](https://dev.wildberries.ru/openapi/orders-dbw#tag/dbwAssemblyOrders/operation/patchV3DbwOrdersOrderIdConfirm)
+// | `confirm` | \\*\\*На сборке\\*\\* | [Перевести сборочные задания на сборку](https://dev.wildberries.ru/openapi/orders-dbw#tag/dbwAssemblyOrders/operation/postV3DbwOrdersStatusConfirm)
 // | `complete` | \\*\\*В доставке\\*\\* | [Перевести сборочное задание в доставку](https://dev.wildberries.ru/openapi/orders-dbw#tag/dbwAssemblyOrders/operation/postV3DbwOrdersStatusDeliver) |
 // | `receive` | \\*\\*Получено покупателем\\*\\*| Переводится курьером
 // | `reject` | \\*\\*Отказ покупателя при получении\\*\\*| Переводится курьером
-// | `cancel` | \\*\\*Отменено продавцом\\*\\* | [Отменить сборочное задание](https://dev.wildberries.ru/openapi/orders-dbw#tag/dbwAssemblyOrders/operation/patchV3DbwOrdersOrderIdCancel)
+// | `cancel` | \\*\\*Отменено продавцом\\*\\* | [Отменить сборочные задания](https://dev.wildberries.ru/openapi/orders-dbw#tag/dbwAssemblyOrders/operation/postV3DbwOrdersStatusCancel)
 // | `cancel\\_missed\\_call` | \\*\\*Отмена по причине недозвона\\*\\*
 // | Статус меняется автоматически |
 //
@@ -477,11 +477,88 @@
 
 КонецФункции
 
+// Отменить сборочные задания
+//
+// Метод переводит [сборочные задания](https://dev.wildberries.ru/openapi/orders-dbw#tag/dbwAssemblyOrders/operation/getV3DbwOrders) из [статусов](https://dev.wildberries.ru/openapi/orders-dbw#tag/dbwAssemblyOrders/operation/postV3DbwOrdersStatus) `new` и `confirm` в статус `cancel` — отменено продавцом.
+// Отменить сборочные задания в статусе `complete` невозможно.
+//
+// [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца для следующих методов DBW:
+//
+// * получение и обновление списка контактов
+// * получение и удаление идентификаторов маркировки
+// * методы сборочных заданий
+//
+// | Период | Лимит | Интервал | Всплеск |
+// | --- | --- | --- | --- |
+// | 1 мин | 300 запросов | 200 мс | 20 запросов |
+// Один запрос с кодами ответов `4XX` учитывается как 10 запросов
+//
+// Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/orders-dbw/post-api-marketplace-v3-dbw-orders-status-cancel
+//
+// Параметры:
+//   Тело - OrdersDbwApiOrdersRequestV2
+//
+// Возвращаемое значение:
+//   ОтветAPI
+//
+Функция PostV3DbwOrdersStatusCancel(Знач Тело) Экспорт
+
+	ПараметрыЗапроса = Новый Соответствие;
+	Заголовки = Новый Соответствие;
+	Возврат Транспорт.ВыполнитьЗапрос(
+		"POST",
+		"/api/marketplace/v3/dbw/orders/status/cancel",
+		ПараметрыЗапроса,
+		Заголовки,
+		Тело,
+		"https://marketplace-api.wildberries.ru");
+
+КонецФункции
+
+// Перевести сборочные задания на сборку
+//
+// Метод переводит [сборочные задания](https://dev.wildberries.ru/openapi/orders-dbw#tag/dbwAssemblyOrders/operation/getV3DbwOrders) из [статуса](https://dev.wildberries.ru/openapi/orders-dbw#tag/dbwAssemblyOrders/operation/postV3DbwOrdersStatus) `new` в статус `confirm` — на сборке.
+//
+// Проверяйте ответ метода. Сборочные задания, переведённые на сборку, вернутся с признаком `\"isError\":false`. Для остальных сборочных заданий смотрите причину ошибки в массиве `` `errors` ``.
+//
+// [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца для следующих методов DBW:
+//
+// * получение и обновление списка контактов
+// * получение и удаление идентификаторов маркировки
+// * методы сборочных заданий
+//
+// | Период | Лимит | Интервал | Всплеск |
+// | --- | --- | --- | --- |
+// | 1 мин | 300 запросов | 200 мс | 20 запросов |
+// Один запрос с кодами ответов `4XX` учитывается как 10 запросов
+//
+// Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/orders-dbw/post-api-marketplace-v3-dbw-orders-status-confirm
+//
+// Параметры:
+//   Тело - OrdersDbwApiOrdersRequestV2
+//
+// Возвращаемое значение:
+//   ОтветAPI
+//
+Функция PostV3DbwOrdersStatusConfirm(Знач Тело) Экспорт
+
+	ПараметрыЗапроса = Новый Соответствие;
+	Заголовки = Новый Соответствие;
+	Возврат Транспорт.ВыполнитьЗапрос(
+		"POST",
+		"/api/marketplace/v3/dbw/orders/status/confirm",
+		ПараметрыЗапроса,
+		Заголовки,
+		Тело,
+		"https://marketplace-api.wildberries.ru");
+
+КонецФункции
+
 // Перевести сборочные задания в доставку
 //
 // Метод переводит [сборочные задания](https://dev.wildberries.ru/openapi/orders-dbw#tag/dbwAssemblyOrders/operation/getV3DbwOrders) из [статуса](https://dev.wildberries.ru/openapi/orders-dbw#tag/dbwAssemblyOrders/operation/postV3DbwOrdersStatus) `confirm` в статус `complete` — в доставке.
 //
-// Проверяйте ответ метода. Сборочные задания, переведённые в доставку, вернутся с признаком `\"isError\":false`. Для остальных сборочных заданий смотрите причину ошибки в массиве `errors`
+// Проверяйте ответ метода. Сборочные задания, переведённые в доставку, вернутся с признаком `\"isError\":false`. Для остальных сборочных заданий смотрите причину ошибки в массиве `errors`.
 //
 // [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца для следующих методов DBW:
 //
