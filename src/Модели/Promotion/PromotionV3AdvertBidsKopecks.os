@@ -14,7 +14,7 @@
 &Тип("PromotionV3Placements")
 Перем type Экспорт;
 
-// value - Число - Ставка
+// value - Число - Ставка в разменных единицах — 0,01 от базовой валюты [профиля продавца](https://cmp.wildberries.ru/campaigns/finances)
 &Сериализуемое("value")
 &Тип("Число")
 Перем value Экспорт;

@@ -51,7 +51,7 @@
 &Тип("Число")
 Перем productRating Экспорт;
 
-// feedbackRating - Число - Оценка пользователей
+// feedbackRating - Число - Оценка покупателей
 &Сериализуемое("feedbackRating")
 &Тип("Число")
 Перем feedbackRating Экспорт;

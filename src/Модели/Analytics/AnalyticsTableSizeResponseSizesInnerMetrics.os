@@ -68,12 +68,12 @@
 &Тип("AnalyticsTableCommonMetricsAvgStockTurnover")
 Перем avgStockTurnover Экспорт;
 
-// toClientCount - Число - В пути к клиенту, шт.
+// toClientCount - Число - В пути к покупателю, шт.
 &Сериализуемое("toClientCount")
 &Тип("Число")
 Перем toClientCount Экспорт;
 
-// fromClientCount - Число - В пути от клиента, шт.
+// fromClientCount - Число - В пути от покупателя, шт.
 &Сериализуемое("fromClientCount")
 &Тип("Число")
 Перем fromClientCount Экспорт;
