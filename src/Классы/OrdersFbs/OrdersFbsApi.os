@@ -796,7 +796,7 @@
 //
 // Добавленная к поставке ЭТрН сбрасывается, если поменять способ доставки `\"shippingType\":\"transportCompany\"` на `selfShipping`. Если вы хотите изменить способ доставки обратно на `transportCompany`, [добавьте ЭТрН](https://dev.wildberries.ru/openapi/orders-fbs#tag/fbsSupplies/operation/patchV3FbsSuppliesWaybill) заново.
 //
-// Параметры отгрузки нужно указать до передачи поставки в доставку. Вы можете обновлять параметры отгрузки до сканирования поставки или её грузомест в пункте отгрузки. Когда поставка будет отсканирована, метод начнёт возвращать ошибку `409`. ЭТрН обрабатывается [отдельно](https://dev.wildberries.ru/openapi/orders-fbs#tag/fbsSupplies/operation/postV3FbsSuppliesWaybillStatus).
+// Параметры отгрузки нужно указать до [передачи поставки в доставку](https://dev.wildberries.ru/openapi/orders-fbs#tag/fbsSupplies/operation/patchV3SuppliesSupplyIdDeliver). Вы можете обновлять параметры отгрузки до сканирования поставки или её грузомест в пункте отгрузки. Когда поставка будет отсканирована, метод начнёт возвращать ошибку `409` в объектах поставок ответа `200`. Чтобы проверить статус обработки ЭТрН, используйте [метод получения статусов](https://dev.wildberries.ru/openapi/orders-fbs#tag/fbsSupplies/operation/postV3FbsSuppliesWaybillStatus).
 //
 // В запросе можно указать максимум 100 поставок. Результат обработки возвращается для каждой поставки отдельно.
 //
@@ -875,12 +875,12 @@
 //
 // Метод устанавливает ID ЭТрН — электронной транспортной накладной. Чтобы использовать метод, укажите [место отгрузки поставки](https://dev.wildberries.ru/openapi/orders-fbs#tag/fbsSupplies/operation/patchV3FbsSuppliesShippingMethod) со способом доставки `\"shippingType\":\"transportCompany\"`.
 //
-// ID ЭТрН нужно указать до сканирования поставки или её грузомест в пункте отгрузки. Когда поставка будет отсканирована, метод начнёт возвращать ошибку `409`.
+// ID ЭТрН нужно указать до [передачи поставки в доставку](https://dev.wildberries.ru/openapi/orders-fbs#tag/fbsSupplies/operation/patchV3SuppliesSupplyIdDeliver).
 //
 // Вы можете изменить ЭТрН:
 // - при ошибке обработки или подписания
 // - до подписания, [статус](https://dev.wildberries.ru/openapi/orders-fbs#tag/fbsSupplies/operation/postV3FbsSuppliesWaybillStatus) `processing`
-// - до сканирования поставки или её грузомест в пункте отгрузки
+// - до сканирования поставки или её грузомест в пункте отгрузки. Когда поставка будет отсканирована, метод начнёт возвращать ошибку `409` в объектах поставок ответа `200`
 //
 // Проверяйте [статус обработки ЭТрН](https://dev.wildberries.ru/openapi/orders-fbs#tag/fbsSupplies/operation/postV3FbsSuppliesWaybillStatus) после установки
 //
@@ -1481,11 +1481,11 @@
 
 // Добавить грузоместа к поставке
 //
-// Метод добавляет требуемое количество [грузомест](https://dev.wildberries.ru/openapi/orders-fbs#tag/fbsSupplies/operation/getV3SuppliesSupplyIdTrbx) в [поставку](https://dev.wildberries.ru/openapi/orders-fbs#tag/fbsSupplies/operation/getV3SuppliesSupplyId). В одном грузоместе может быть только один заказ.
+// Метод добавляет требуемое количество [грузомест](https://dev.wildberries.ru/openapi/orders-fbs#tag/fbsSupplies/operation/getV3SuppliesSupplyIdTrbx) в [поставку](https://dev.wildberries.ru/openapi/orders-fbs#tag/fbsSupplies/operation/getV3SuppliesSupplyId).
 //
 // Грузоместа необходимо добавлять только в поставки, отгружаемые на ПВЗ.
 //
-// Грузоместа можно добавить только в открытую поставку.
+// Грузоместа можно добавить только в открытую поставку. В одном грузоместе может быть несколько заказов. Количество грузомест в поставке зависит от количества заказов в ней — максимальное количество грузомест должно быть вдвое меньше, чем количество заказов. Например, если в поставке 10 заказов, распределите их по коробам: система позволит создать не больше 5 грузомест. Для 20 заказов — не больше 10 грузомест, для 21 — не больше 11.
 //
 // [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца для методов **сборочных заданий, поставок, пропусков и настроек автовозврата FBS**:
 // | Период | Лимит | Интервал | Всплеск |
