@@ -25,6 +25,13 @@
 &Тип("ItemsPostV2GetCardsListResponse200CardsInnerDocumentsOverallVerdict")
 Перем overallVerdict Экспорт;
 
+// issues - Массив - Список документов с ошибками
+&Сериализуемое("issues")
+&Тип("Массив")
+&ДляКаждого
+&Тип("ItemsPostV2GetCardsListResponse200CardsInnerDocumentsIssuesInner")
+Перем issues Экспорт;
+
 // excludeDocuments - Булево - Подтверждение продавца, что для товара не требуются разрешительные документы: - `true` — продавец подтверждает, что документы не требуются. Все значения, переда…
 &Сериализуемое("excludeDocuments")
 &Тип("Булево")

@@ -39,21 +39,6 @@
 &Тип("Булево")
 Перем isOwner Экспорт;
 
-// firstName - Строка - Имя пользователя. Поле будет отключено [21 декабря](https://dev.wildberries.ru/release-notes?id=619)
-&Сериализуемое("firstName")
-&Тип("Строка")
-Перем firstName Экспорт;
-
-// secondName - Строка - Фамилия пользователя. Поле будет отключено [21 декабря](https://dev.wildberries.ru/release-notes?id=619)
-&Сериализуемое("secondName")
-&Тип("Строка")
-Перем secondName Экспорт;
-
-// patronymic - Строка - Отчество пользователя. Поле будет отключено [21 декабря](https://dev.wildberries.ru/release-notes?id=619)
-&Сериализуемое("patronymic")
-&Тип("Строка")
-Перем patronymic Экспорт;
-
 // goodsReturn - Булево - Может ли пользователь одобрять возвраты товаров
 &Сериализуемое("goodsReturn")
 &Тип("Булево")
