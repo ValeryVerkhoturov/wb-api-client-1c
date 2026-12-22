@@ -1,6 +1,6 @@
 #Использовать jason
 
-// GeneralGetPing403Response
+// OrdersFbsGetV3FbsOrdersArchive401Response
 //
 // Класс сформирован автоматически (onescript) из спецификации OpenAPI.
 // Правки будут потеряны при следующей генерации.

@@ -16,7 +16,7 @@
 &Тип("OrdersFbwModelsOptionsResultModelResultInner")
 Перем result Экспорт;
 
-// requestId - Строка - ID запроса при наличии ошибок
+// requestId - Строка - ID запроса
 &Сериализуемое("requestId")
 &Тип("Строка")
 Перем requestId Экспорт;

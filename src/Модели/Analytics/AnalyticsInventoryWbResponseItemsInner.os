@@ -19,20 +19,30 @@
 &Тип("Число")
 Перем chrtId Экспорт;
 
-// warehouseId - Число - [ID склада](https://dev.wildberries.ru/release-notes?id=605)
+// warehouseId - Число - [ID склада](https://dev.wildberries.ru/release-notes?id=628)
 &Сериализуемое("warehouseId")
 &Тип("Число")
 Перем warehouseId Экспорт;
 
-// warehouseName - Строка - [Название склада](https://dev.wildberries.ru/release-notes?id=605)
+// warehouseName - Строка - [Название склада](https://dev.wildberries.ru/release-notes?id=628)
 &Сериализуемое("warehouseName")
 &Тип("Строка")
 Перем warehouseName Экспорт;
 
-// regionName - Строка - [Страна отгрузки](https://dev.wildberries.ru/release-notes?id=605)
+// regionName - Строка - [Регион отгрузки](https://dev.wildberries.ru/release-notes?id=628)
 &Сериализуемое("regionName")
 &Тип("Строка")
 Перем regionName Экспорт;
+
+// countryName - Строка - Страна отгрузки
+&Сериализуемое("countryName")
+&Тип("Строка")
+Перем countryName Экспорт;
+
+// cargoType - Строка - Тип товара: - `XLRG` — сверхгабаритный товар (СГТ) - `\"\"` — другие товары, кроме СГТ
+&Сериализуемое("cargoType")
+&Тип("Строка")
+Перем cargoType Экспорт;
 
 // quantity - Число - Количество товара на складе, доступное покупателям для добавления в корзину
 &Сериализуемое("quantity")

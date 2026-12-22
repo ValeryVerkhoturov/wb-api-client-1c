@@ -9,15 +9,20 @@
 // в JSON, а из `&Тип` и `&ДляКаждого` — класс, в который разбирать значение,
 // поэтому вложенные модели и массивы моделей восстанавливаются сами собой.
 
-// officeID - Число - [ID склада](https://dev.wildberries.ru/release-notes?id=605)
+// officeID - Число - [ID склада](https://dev.wildberries.ru/release-notes?id=628)
 &Сериализуемое("officeID")
 &Тип("Число")
 Перем officeID Экспорт;
 
-// officeName - Строка - [Название склада](https://dev.wildberries.ru/release-notes?id=605)
+// officeName - Строка - [Название склада](https://dev.wildberries.ru/release-notes?id=628)
 &Сериализуемое("officeName")
 &Тип("Строка")
 Перем officeName Экспорт;
+
+// cargoType - Строка - Тип товара: - `XLRG` — сверхгабаритный товар (СГТ) - `\"\"` — другие товары, кроме СГТ
+&Сериализуемое("cargoType")
+&Тип("Строка")
+Перем cargoType Экспорт;
 
 // metrics - AnalyticsTableDispatchOfficeMetrics - Метрики по складу
 &Сериализуемое("metrics")

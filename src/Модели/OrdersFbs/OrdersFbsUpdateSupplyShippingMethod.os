@@ -14,7 +14,7 @@
 &Тип("Строка")
 Перем shippingDt Экспорт;
 
-// shippingPointId - Число - ID пункта отгрузки. Можно получить с помощью [отдельного метода](./orders-fbs#tag/fbsSupplies/operation/getV3FbsShippingPoints)
+// shippingPointId - Число - ID пункта отгрузки. Можно получить в [списке пунктов отгрузки поставки](./orders-fbs#tag/fbsSupplies/operation/getV3FbsSuppliesSupplyIdShippingPoints)
 &Сериализуемое("shippingPointId")
 &Тип("Число")
 Перем shippingPointId Экспорт;

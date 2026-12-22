@@ -54,9 +54,9 @@
 &Тип("Строка")
 Перем state Экспорт;
 
-// productDetails - CommunicationsGetV1FeedbackResponse200DataProductDetails
+// productDetails - CommunicationsGetV1FeedbacksResponse200DataFeedbacksInnerProductDetails
 &Сериализуемое("productDetails")
-&Тип("CommunicationsGetV1FeedbackResponse200DataProductDetails")
+&Тип("CommunicationsGetV1FeedbacksResponse200DataFeedbacksInnerProductDetails")
 Перем productDetails Экспорт;
 
 // photoLinks - Массив - Массив структур фотографий

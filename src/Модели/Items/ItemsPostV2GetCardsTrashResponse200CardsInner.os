@@ -70,7 +70,7 @@
 &Тип("ItemsPostV2GetCardsListResponse200CardsInnerCharacteristicsInner")
 Перем characteristics Экспорт;
 
-// createdAt - Строка - Date and time the item was listed
+// createdAt - Строка - Дата и время создания
 &Сериализуемое("createdAt")
 &Тип("Строка")
 Перем createdAt Экспорт;

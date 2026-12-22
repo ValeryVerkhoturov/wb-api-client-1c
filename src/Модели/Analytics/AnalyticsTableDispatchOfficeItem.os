@@ -11,17 +11,22 @@
 // в JSON, а из `&Тип` и `&ДляКаждого` — класс, в который разбирать значение,
 // поэтому вложенные модели и массивы моделей восстанавливаются сами собой.
 
-// regionName - Строка - [Страна отгрузки](https://dev.wildberries.ru/release-notes?id=605)
+// regionName - Строка - [Регион отгрузки](https://dev.wildberries.ru/release-notes?id=628)
 &Сериализуемое("regionName")
 &Тип("Строка")
 Перем regionName Экспорт;
+
+// countryName - Строка - Страна отгрузки
+&Сериализуемое("countryName")
+&Тип("Строка")
+Перем countryName Экспорт;
 
 // metrics - AnalyticsTableDispatchOfficeMetrics - Метрики по региону
 &Сериализуемое("metrics")
 &Тип("AnalyticsTableDispatchOfficeMetrics")
 Перем metrics Экспорт;
 
-// offices - Массив - [Данные по складам](https://dev.wildberries.ru/release-notes?id=605)
+// offices - Массив - [Данные по складам](https://dev.wildberries.ru/release-notes?id=628)
 &Сериализуемое("offices")
 &Тип("Массив")
 &ДляКаждого

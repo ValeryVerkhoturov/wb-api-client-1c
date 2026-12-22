@@ -11,20 +11,30 @@
 // в JSON, а из `&Тип` и `&ДляКаждого` — класс, в который разбирать значение,
 // поэтому вложенные модели и массивы моделей восстанавливаются сами собой.
 
-// regionName - Строка - [Страна отгрузки](https://dev.wildberries.ru/release-notes?id=605)
+// regionName - Строка - [Регион отгрузки](https://dev.wildberries.ru/release-notes?id=628)
 &Сериализуемое("regionName")
 &Тип("Строка")
 Перем regionName Экспорт;
 
-// officeID - Число - [ID склада](https://dev.wildberries.ru/release-notes?id=605)
+// countryName - Строка - Страна отгрузки
+&Сериализуемое("countryName")
+&Тип("Строка")
+Перем countryName Экспорт;
+
+// officeID - Число - [ID склада](https://dev.wildberries.ru/release-notes?id=628)
 &Сериализуемое("officeID")
 &Тип("Число")
 Перем officeID Экспорт;
 
-// officeName - Строка - [Название склада](https://dev.wildberries.ru/release-notes?id=605)
+// officeName - Строка - [Название склада](https://dev.wildberries.ru/release-notes?id=628)
 &Сериализуемое("officeName")
 &Тип("Строка")
 Перем officeName Экспорт;
+
+// cargoType - Строка - Тип товара: - `XLRG` — сверхгабаритный товар (СГТ) - `\"\"` — другие товары, кроме СГТ
+&Сериализуемое("cargoType")
+&Тип("Строка")
+Перем cargoType Экспорт;
 
 // metrics - AnalyticsTableCommonMetrics - Метрики склада
 &Сериализуемое("metrics")

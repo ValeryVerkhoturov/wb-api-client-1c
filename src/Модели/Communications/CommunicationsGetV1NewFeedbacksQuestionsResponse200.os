@@ -14,7 +14,7 @@
 &Тип("CommunicationsGetV1NewFeedbacksQuestionsResponse200Data")
 Перем data Экспорт;
 
-// error - Булево - Есть ли ошибка
+// error - Булево - Флаг ошибки
 &Сериализуемое("error")
 &Тип("Булево")
 Перем error Экспорт;
