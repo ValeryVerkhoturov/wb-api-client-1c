@@ -59,7 +59,7 @@
 &Тип("Число")
 Перем cpc Экспорт;
 
-// sum - Число - Затраты в базовых единицах валюты [профиля продавца](https://cmp.wildberries.ru/campaigns/finances). Только для `\"conversionType\":\"direct\"`
+// sum - Число - Затраты в базовых единицах валюты [профиля продавца](https://cmp.wildberries.ru/campaigns/finances). Только для `\"conversionType\":\"direct\"`. Может отличатьс…
 &Сериализуемое("sum")
 &Тип("Число")
 Перем sum Экспорт;
