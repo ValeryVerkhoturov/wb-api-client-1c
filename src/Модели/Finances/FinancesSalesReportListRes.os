@@ -41,7 +41,7 @@
 &Тип("Строка")
 Перем currency Экспорт;
 
-// reportType - Число - Тип отчёта: - `1` — основной - `2` — по выкупам
+// reportType - Число - Тип отчёта: - `1` — основной - `2` — по выкупам
 &Сериализуемое("reportType")
 &Тип("Число")
 Перем reportType Экспорт;
@@ -71,7 +71,7 @@
 &Тип("Строка")
 Перем paidStorageSum Экспорт;
 
-// paidAcceptanceSum - Строка - Стоимость операций при приёмке
+// paidAcceptanceSum - Строка - Стоимость обработки товара
 &Сериализуемое("paidAcceptanceSum")
 &Тип("Строка")
 Перем paidAcceptanceSum Экспорт;
@@ -96,7 +96,7 @@
 &Тип("Строка")
 Перем cashbackAmountSum Экспорт;
 
-// cashbackDiscountSum - Строка - Компенсация скидки по программе лояльности
+// cashbackDiscountSum - Строка - В том числе Компенсация скидки по программе лояльности
 &Сериализуемое("cashbackDiscountSum")
 &Тип("Строка")
 Перем cashbackDiscountSum Экспорт;
@@ -110,6 +110,11 @@
 &Сериализуемое("paymentSchedule")
 &Тип("Строка")
 Перем paymentSchedule Экспорт;
+
+// agencyVatSum - Строка - Удержание Агентского НДС
+&Сериализуемое("agencyVatSum")
+&Тип("Строка")
+Перем agencyVatSum Экспорт;
 
 // bankPaymentSum - Строка - Итого к оплате
 &Сериализуемое("bankPaymentSum")

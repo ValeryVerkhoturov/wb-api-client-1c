@@ -437,7 +437,7 @@
 
 // Код ОКПД2 предмета
 //
-// Метод возвращает список кодов ОКПД2 по ID [предмета](https://dev.wildberries.ru/openapi/item-management#tag/categoriesSubcategoriesAndCharacteristics/paths/~1content~1v2~1object~1all/get) и фрагменту кода ОКПД2.
+// Метод возвращает список кодов ОКПД2 по ID [предмета](https://dev.wildberries.ru/openapi/item-management#tag/categoriesSubcategoriesAndCharacteristics/operation/getV2ObjectAll) и фрагменту кода ОКПД2.
 //
 // [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца для всех методов категории **Контент**:
 // | Период | Лимит | Интервал | Всплеск |
@@ -2408,7 +2408,7 @@
 // [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца для всех методов **остатков на складах продавца** кроме метода [удаления остатков](https://dev.wildberries.ru/openapi/item-management#tag/sellerWarehousesInventory/operation/deleteV3StocksWarehouseId):
 // | Период | Лимит | Интервал | Всплеск |
 // | --- | --- | --- | --- |
-// | 1 мин | 300 запросов | 200 мс | 2 запроса |
+// | 1 мин | 300 запросов | 200 мс | 20 запросов |
 //
 // ---
 //
@@ -2530,7 +2530,7 @@
 // [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца для всех методов **остатков на складах продавца** кроме метода [удаления остатков](https://dev.wildberries.ru/openapi/item-management#tag/sellerWarehousesInventory/operation/deleteV3StocksWarehouseId):
 // | Период | Лимит | Интервал | Всплеск |
 // | --- | --- | --- | --- |
-// | 1 мин | 300 запросов | 200 мс | 2 запроса |
+// | 1 мин | 300 запросов | 200 мс | 20 запросов |
 //
 // ---
 //

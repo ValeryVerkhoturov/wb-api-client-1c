@@ -341,7 +341,7 @@
 &Тип("Строка")
 Перем deduction Экспорт;
 
-// paidAcceptance - Строка - Операции на приёмке
+// paidAcceptance - Строка - Операции при приёмке
 &Сериализуемое("paidAcceptance")
 &Тип("Строка")
 Перем paidAcceptance Экспорт;
@@ -441,11 +441,6 @@
 &Тип("Число")
 Перем salePriceAffiliatedDiscountPrc Экспорт;
 
-// agencyVat - Число - Удержание Агентского НДС, %. Только для продавцов из Кыргызстана
-&Сериализуемое("agencyVat")
-&Тип("Число")
-Перем agencyVat Экспорт;
-
 // salePriceWholesaleDiscountPrc - Число - Оптовая скидка для бизнеса, %
 &Сериализуемое("salePriceWholesaleDiscountPrc")
 &Тип("Число")
@@ -480,6 +475,11 @@
 &Сериализуемое("utdUcdDate")
 &Тип("Строка")
 Перем utdUcdDate Экспорт;
+
+// agencyVatAmount - Строка - Удержание Агентского НДС
+&Сериализуемое("agencyVatAmount")
+&Тип("Строка")
+Перем agencyVatAmount Экспорт;
 
 // orderUid - Строка - ID корзины заказа — транзакции. Заказы в одной корзине покупателя будут иметь одинаковый `orderUid`
 &Сериализуемое("orderUid")
